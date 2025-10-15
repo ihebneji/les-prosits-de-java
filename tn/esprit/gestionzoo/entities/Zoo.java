@@ -7,6 +7,10 @@ public class Zoo {
     private int nbrCages;
     private int animalCount;
     private final static int MAX_ANIMALS = 25;
+    private Aquatic[] aquaticAnimals;
+    private int nbraquatic;
+
+
 
     public Zoo(String name, String city) {
         setName(name);
@@ -29,6 +33,53 @@ public class Zoo {
         animalCount++;
         return true;
     }
+    public void addAquaticAnimal(Aquatic a) {
+        if (nbraquatic < 10) {
+            aquaticAnimals[nbraquatic++] = a;
+            System.out.println(a.getName() + " ajouté dans la section aquatique.");
+        } else {
+            System.out.println("Section aquatique pleine ! Impossible d’ajouter : " + a.getName());
+        }
+    }
+    public void makeAquaticAnimalsSwim() {
+        System.out.println("\n--- Tous les animaux aquatiques nagent ---");
+        for (int i = 0; i < nbraquatic; i++) {
+            aquaticAnimals[i].swim();
+        }
+    }
+    public float maxPenguinSwimmingDepth() {
+        float max = 0;
+        for (int i = 0; i < nbraquatic; i++) {
+            if (aquaticAnimals[i] instanceof Penguin) {
+                Penguin p = (Penguin) aquaticAnimals[i];
+                if (p.getSwimmingDepth() > max) {
+                    max = p.getSwimmingDepth();
+                }
+            }
+        }
+        return max;
+    }
+
+    public void displayNumberOfAquaticByType() {
+        int dolphinCount = 0;
+        int penguinCount = 0;
+
+        for (int i = 0; i < nbraquatic; i++) {
+            if (aquaticAnimals[i] instanceof Dolphin) {
+                dolphinCount++;
+            } else if (aquaticAnimals[i] instanceof Penguin) {
+                penguinCount++;
+            }
+        }
+
+        System.out.println("\n--- Nombre d'animaux aquatiques par type ---");
+        System.out.println("Dauphins : " + dolphinCount);
+        System.out.println("Pingouins : " + penguinCount);
+    }
+
+
+
+
 
     public void displayAnimals() {
         if (animalCount == 0) {
@@ -39,6 +90,9 @@ public class Zoo {
             }
         }
     }
+
+
+
 
     public int searchAnimal(Animal animal) {
         for (int i = 0; i < animalCount; i++) {
@@ -100,4 +154,5 @@ public class Zoo {
 
     public Animal[] getAnimals() { return animals; }
     public void setAnimals(Animal[] animals) { this.animals = animals; }
+
 }

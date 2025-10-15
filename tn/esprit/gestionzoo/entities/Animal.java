@@ -1,10 +1,10 @@
 package tn.esprit.gestionzoo.entities;
 
 public class Animal {
-    private String family;
-    private String name;
-    private int age;
-    private boolean mammal;
+    protected String family;
+    protected String name;
+    protected int age;
+    protected boolean mammal;
 
 
     public Animal(String family, String name, int age, boolean mammal) {
@@ -37,8 +37,7 @@ public class Animal {
 
     public void setAge(int age) {
         if (age < 0) {
-            System.out.println("l animal ne peut pas avoir un âge négative ");
-            this.age = 0;
+            System.out.println("Lanimal maynjmch yekhedh age negatif !");
         } else {
             this.age = age;
         }
@@ -53,18 +52,21 @@ public class Animal {
     }
 
 
+    @Override
     public String toString() {
-        return name + " de la famille " + family + " | âge: " + age + " | mammifère: " + mammal;
+        return name + " (" + family + "), " + age + " ans" +
+                (mammal ? " Mammifire" : " Non Mammifire");
     }
 
 
+    @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof Animal)) return false;
         Animal a = (Animal) o;
-        return this.name.equals(a.name) &&
-                this.family.equals(a.family) &&
-                this.age == a.age &&
-                this.mammal == a.mammal;
+        return age == a.age &&
+                mammal == a.mammal &&
+                name.equals(a.name) &&
+                family.equals(a.family);
     }
 }

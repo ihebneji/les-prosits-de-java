@@ -1,34 +1,56 @@
 package tn.esprit.gestionzoo.main;
 
-import tn.esprit.gestionzoo.entities.Animal;
-import tn.esprit.gestionzoo.entities.Zoo;
+import tn.esprit.gestionzoo.entities.*;
 
 public class Main {
     public static void main(String[] args) {
-        Animal lion = new Animal("Félin", "Lion", 5, true);
-        Animal elephant = new Animal("Éléphantidés", "Éléphant", 12, true);
-        Animal lion2 = new Animal("Félin", "Lion", 5, true);
 
-        Zoo myZoo = new Zoo("Safari Park","Tounes");
 
-        for (int i = 0; i < 27; i++) {
-            myZoo.addAnimal(new Animal("TestFam", "Animal" + i, i, true));
-        }
+        Aquatic aquatic1 = new Aquatic("hout", "Requin", 10, false, "océan") {
+            @Override
+            public void swim() {
 
-        System.out.println("\n--- Animaux du zoo ---");
-        myZoo.displayAnimals();
+            }
+        };
+        Terrestrial terrestrial1 = new Terrestrial("Félin", "Tigre", 7, true, 4);
+        Dolphin dolphin1 = new Dolphin("Delphin", "Dauphin Bleu", 5, true, "mer", 25.5f);
+        Penguin penguin1 = new Penguin("Spheniscida", "Pinguin Empereur", 3, false, "glaciere", 12.3f);
 
-        System.out.println("\n Recherche Lion : i = " + myZoo.searchAnimal(lion));
-        System.out.println("Recherche Lion2 : i = " + myZoo.searchAnimal(lion2));
+        System.out.println(" TEST  OBJETS (hedhoukom elli to string) ");
+        System.out.println(aquatic1);
+        System.out.println(terrestrial1);
+        System.out.println(dolphin1);
+        System.out.println(penguin1);
 
-        System.out.println("\n Suppression Lion : " + myZoo.removeAnimal(lion));
-        myZoo.displayAnimals();
 
-        System.out.println("\n Zoo plein ? " + myZoo.isZooFull());
+        System.out.println("\n test taa  METHODE swim() ");
+        aquatic1.swim();
+        dolphin1.swim();
+        penguin1.swim();
 
-        Zoo zoo2 = new Zoo("Friguia", "Soussa");
-        zoo2.addAnimal(elephant);
-        Zoo plusGrand = Zoo.comparerZoo(myZoo, zoo2);
-        System.out.println("\nZoo avec le plus d’animaux : " + plusGrand.getName());
+
+        Zoo zoo = new Zoo("Zoo d Tunis", "Tunisiaa");
+        zoo.addAnimal(aquatic1);
+        zoo.addAnimal(terrestrial1);
+        zoo.addAnimal(dolphin1);
+        zoo.addAnimal(penguin1);
+
+        System.out.println("\n affichage taa3 animaux ");
+        zoo.displayAnimals();
+
+
+        zoo.addAquaticAnimal(aquatic1);
+        zoo.addAquaticAnimal(dolphin1);
+        zoo.addAquaticAnimal(penguin1);
+
+        System.out.println("\n affichage des animaux aquatiques ");
+       /* zoo.displayAquaticAnimals();*/
+        zoo.makeAquaticAnimalsSwim();
+        System.out.println("\nProfondeur maximale des pingouins : " + zoo.maxPenguinSwimmingDepth() + " mètres");
+
+        zoo.displayNumberOfAquaticByType();
+
+        System.out.println("\nNb totale des animaux fl zoo : " + zoo.getAnimals());
+
     }
 }
